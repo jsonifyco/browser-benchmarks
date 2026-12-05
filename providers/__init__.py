@@ -8,6 +8,7 @@ from .hyperbrowser import HyperbrowserAdapter
 from .playwright import PlaywrightAdapter
 from .selenium import SeleniumAdapter
 from .obscura import ObscuraAdapter
+from .anchor import AnchorAdapter
 from config import CFG
 
 def make_adapter(provider: str) -> Adapter:
@@ -30,4 +31,6 @@ def make_adapter(provider: str) -> Adapter:
         return SeleniumAdapter(provider, provider_config)
     if provider == "obscura":
         return ObscuraAdapter(provider, provider_config)
+    if provider in ("anchor", "anchor_mac"):
+        return AnchorAdapter(provider, provider_config)
     raise RuntimeError(f"Unsupported provider: {provider}")

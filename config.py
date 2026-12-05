@@ -130,6 +130,29 @@ CFG.PROVIDERS.hyperbrowser.annoyances = True
 CFG.PROVIDERS.hyperbrowser.accept_cookies = True
 CFG.PROVIDERS.hyperbrowser.api_key = os.environ.get("HYPERBROWSER_API_KEY", "")
 
+# Anchor
+CFG.PROVIDERS.anchor = CN()
+CFG.PROVIDERS.anchor.workers = 25
+CFG.PROVIDERS.anchor.api_url = "https://api.anchorbrowser.io"
+CFG.PROVIDERS.anchor.hardware = ""
+CFG.PROVIDERS.anchor.proxy_type = "anchor_residential"
+CFG.PROVIDERS.anchor.proxy_country = "us"
+CFG.PROVIDERS.anchor.extra_stealth = True
+CFG.PROVIDERS.anchor.captcha_solver = False
+CFG.PROVIDERS.anchor.adblock = True
+CFG.PROVIDERS.anchor.popup_blocker = True
+CFG.PROVIDERS.anchor.headless = False
+CFG.PROVIDERS.anchor.max_duration_minutes = 6
+CFG.PROVIDERS.anchor.idle_timeout_minutes = 3
+CFG.PROVIDERS.anchor.api_retry_attempts = 10
+CFG.PROVIDERS.anchor.api_key = os.environ.get("ANCHORBROWSER_API_KEY", "")
+
+CFG.PROVIDERS.anchor_mac = CFG.PROVIDERS.anchor.clone()
+CFG.PROVIDERS.anchor_mac.workers = 5
+CFG.PROVIDERS.anchor_mac.hardware = "mac"
+CFG.PROVIDERS.anchor_mac.proxy_type = ""
+CFG.PROVIDERS.anchor_mac.extra_stealth = False
+
 # Obscura
 CFG.PROVIDERS.obscura = CN()
 CFG.PROVIDERS.obscura.workers = 6
